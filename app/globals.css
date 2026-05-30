@@ -1,26 +1,126 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* The Alchemist — dark cinematic palette */
+  --char-950: #100d0b;
+  --char-900: #14110f;
+  --char-800: #1c1714;
+  --char-700: #2a221d;
+
+  --ember-500: #d9943f; /* primary accent */
+  --ember-400: #e6a85c;
+  --gold-500: #c9a227; /* antique gold */
+
+  --cream: #f5efe4;
+  --cream-muted: #cdc4b5;
+
+  --background: var(--char-900);
+  --foreground: var(--cream);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-char-950: var(--char-950);
+  --color-char-900: var(--char-900);
+  --color-char-800: var(--char-800);
+  --color-char-700: var(--char-700);
+
+  --color-ember-500: var(--ember-500);
+  --color-ember-400: var(--ember-400);
+  --color-gold-500: var(--gold-500);
+
+  --color-cream: var(--cream);
+  --color-cream-muted: var(--cream-muted);
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-label: var(--font-label);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+.font-label {
+  font-family: var(--font-label), sans-serif;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Drifting smoke (hero / bar) */
+.smoke {
+  animation: smoke-drift 24s ease-in-out infinite alternate;
+}
+@keyframes smoke-drift {
+  from {
+    transform: translate3d(-2%, 1%, 0) scale(1.05);
+    opacity: 0.5;
+  }
+  to {
+    transform: translate3d(2%, -2%, 0) scale(1.12);
+    opacity: 0.8;
+  }
+}
+
+/* Gallery vertical marquee */
+.dish-marquee {
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+}
+.dish-track {
+  animation: dish-scroll 30s linear infinite;
+}
+.dish-marquee:hover .dish-track {
+  animation-play-state: paused;
+}
+.dish-active {
+  color: var(--ember-500);
+}
+@keyframes dish-scroll {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smoke,
+  .dish-track {
+    animation: none;
+  }
 }
